@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Nexus — Admin Access</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --text: #f0f0f0;
+            --text-mute: #a8a8a8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cinzel', Georgia, serif;
+            background: #0a0a0a;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6vw;
+            overflow-x: hidden;
+        }
+
+        /* Subtle gold ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(197,160,89,0.08), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(15,15,15,0.85);
+            border: 1px solid rgba(197,160,89,0.25);
+            border-radius: 20px;
+            padding: clamp(40px, 6vw, 64px) clamp(32px, 5vw, 56px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 40px 100px -30px rgba(0,0,0,0.9);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .brand-mark {
+            font-size: clamp(2rem, 5vw, 2.6rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            letter-spacing: 0.35em;
+            color: var(--text-mute);
+            margin-top: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .lede {
+            font-size: 0.88rem;
+            color: var(--text-mute);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-family: Georgia, serif;
+        }
+
+        form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        label {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            background: #111;
+            border: 1px solid rgba(197,160,89,0.3);
+            padding: 15px 18px;
+            color: var(--text);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: Georgia, serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197,160,89,0.15);
+        }
+
+        input::placeholder {
+            color: #555;
+        }
+
+        .btn {
+            margin-top: 0.5rem;
+            width: 100%;
+            background: var(--gold);
+            color: #111;
+            padding: 16px;
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            transition: transform 0.25s, filter 0.25s, background 0.25s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn.error {
+            background: #8b3a3a;
+            color: #fff;
+        }
+
+        .btn.success {
+            background: #4a7c59;
+            color: #fff;
+        }
+
+        .error-msg {
+            color: #c97a7a;
+            font-size: 0.82rem;
+            text-align: center;
+            min-height: 1.2rem;
+            font-family: Georgia, serif;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        .footer-note a {
+            color: var(--text-mute);
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="brand">
+            <div class="brand-mark">ART NEXUS</div>
+            <div class="brand-sub">Private Director Access</div>
+        </div>
+
+        <h1>Admin Sign In</h1>
+        <p class="lede">Authorized personnel only. Authentication is verified against the secure backend.</p>
+
+        <form id="loginForm" autocomplete="off">
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="admin@artnexus.com" required autocomplete="username">
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <div class="error-msg" id="errorMsg" role="alert"></div>
+
+            <button type="submit" class="btn" id="submitBtn">Enter Dashboard</button>
+        </form>
+
+        <div class="footer-note">
+            <a href="index.html">← Return to Art Nexus</a>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://artnexus.ir/api/v1';
+
+        // Redirect to dashboard if already authenticated
+        if (localStorage.getItem('artnexus_admin_token')) {
+            window.location.href = 'dashboard.html';
+        }
+
+        const form = document.getElementById('loginForm');
+        const btn = document.getElementById('submitBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const originalText = btn.textContent;
+            btn.textContent = 'Verifying...';
+            btn.disabled = true;
+            errorMsg.textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.success && data.data?.token) {
+                    // Verify the user has admin/director role
+                    const role = data.data.user?.role;
+                    if (role !== 'admin' && role !== 'director') {
+                        throw new Error('Insufficient privileges for this area.');
+                    }
+
+                    localStorage.setItem('artnexus_admin_token', data.data.token);
+                    localStorage.setItem('artnexus_admin_user', JSON.stringify(data.data.user));
+
+                    btn.textContent = '✓ Access Granted';
+                    btn.classList.add('success');
+                    console.log('✅ Admin authenticated:', data.data.user);
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 800);
+                } else {
+                    throw new Error(data.message || 'Authentication failed.');
+                }
+            } catch (err) {
+                console.error('❌ Login error:', err);
+                errorMsg.textContent = err.message || 'Unable to reach the server. Please try again.';
+                btn.textContent = 'Enter Dashboard';
+                btn.classList.add('error');
+                btn.disabled = false;
+                setTimeout(() => btn.classList.remove('error'), 1500);
+            }
+        });
+    </script>
+</body>
+</html>

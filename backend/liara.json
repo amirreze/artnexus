@@ -1,0 +1,5 @@
+{
+  "platform": "node",
+  "app": "artnexus-backend",
+  "port": 5000
+}

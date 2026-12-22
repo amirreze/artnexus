@@ -1,0 +1,392 @@
+{
+  "project": "Art Nexus — POV Cinematic Sequence (Cinematic Rewrite)",
+  "concept": "First-person journey of a painter — from the solitary act of making in a workshop to international recognition in Paris and London — closing on the brand seal.",
+  "version": "2.0",
+  "global_specifications": {
+    "aspect_ratio": "16:9",
+    "resolution": [1280, 720],
+    "fps": 24,
+    "total_runtime_sec": 36,
+    "total_frames_at_6fps_sampling": 216,
+    "pov": true,
+    "recurring_motif": "A single gold brushstroke (color #C5A059) appears in EVERY scene as the through-line — it is CREATED in the workshop, HUNG in the gallery, VIEWED through the Paris window, ANCHORED at the London fair, and RETURNED to the Enso seal. The viewer must be able to track this same mark across all five clips.",
+    "color_grade": {
+      "highlights": "2700-3200K amber tungsten",
+      "shadows": "Oxblood-tinted black (#0a0503)",
+      "blacks": "Dense cinematic black (#050505)",
+      "accent": "Champagne gold (#D4AF37) and metallic gold (#C5A059)",
+      "rule": "Grade is LOCKED across all scenes. No clip may introduce a competing color cast. The warm amber grade must be applied identically so scrubbing never flickers."
+    },
+    "film_stock": "Kodak Vision3 500T 5219 emulation for interiors (workshop, gallery, art fair), Kodak Portra 400 emulation for the Paris exterior, fine 35mm grain texture throughout, anamorphic horizontal blue-gold flare streaking from gold highlights.",
+    "lens_consistency": "Treat the entire sequence as the work of one cinematographer — consistent warm amber palette, consistent anamorphic flare, consistent shallow-to-medium depth of field, no jarring focal length jumps. Each scene may use a different lens but the visual handwriting is one DP's.",
+    "atmosphere": "Every scene carries a faint atmospheric haze — dust in the workshop, mist on the Paris street, fog in the art fair hall, gold particles around the seal. Air is never sterile.",
+    "stitching_rule": "END_STATE of each clip must visually match START_FRAME of the next clip — matched lighting, matched gold grade, similar composition weight — so the ffmpeg concat reads as one seamless 36-second long take.",
+    "forbidden": ["hard cuts inside any clip", "on-screen text", "logos", "watermarks", "legible signage", "faces in frame", "handheld walking pans that strobe when scrubbed", "rapid light flicker", "fast pans", "zoom-ins", "other people in frame except distant silhouettes", "cold fluorescent light", "blue color casts", "daylight through windows", "modern LED streetlights in cold white"]
+  },
+  "omni_constraints": {
+    "valid_durations_sec": [4, 6, 8, 10],
+    "note": "Omni accepts a start frame reference but NOT an end frame. Therefore each scene contains an END_STATE block of dense literal prose describing the exact final frame, plus a MOTION_SCRIPT of beat-by-beat timing. Omni must land on the described END_STATE at the clip's final second.",
+    "per_scene_durations": {
+      "scene_1_workshop_sec": 8,
+      "scene_2_gallery_sec": 8,
+      "scene_3_paris_sec": 8,
+      "scene_4_london_sec": 6,
+      "scene_5_seal_sec": 6
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "name": "The Workshop",
+      "narrative_beat": "The painter at work — the solitary act of making something out of nothing. Every artist's story starts here, alone, in a small warm studio. The Art Nexus journey begins at this private moment of creation.",
+      "scroll_range": [0.00, 0.22],
+      "card_position": "centered",
+      "duration_sec": 8,
+      "pov": true,
+      "cinematography": {
+        "lens": "Anamorphic 40mm",
+        "aperture": "T2.0",
+        "focus": "Slow rack focus — starts on the brush tip touching the canvas, pulls to the small framed Paris photograph on the wall by the end of the clip.",
+        "camera_move": "Static eye-level POV, slow tilt-up ~20deg over the 8 seconds combined with a 12% dolly push-in. No panning. Steady-cam stabilization, no handheld sway.",
+        "framing": "Start: brush and hands occupy the lower 60% of frame, canvas texture visible. End: workshop environment occupies the upper 70%, framed Paris photograph sits at the upper-left rule-of-thirds intersection.",
+        "depth_of_field": "Ultra-shallow at the start (brush tip sharp, workshop bokeh), gradually deepens as the camera tilts up so the photograph resolves sharp by the final second.",
+        "stabilization": "Steady-cam / locked-off rig. No breathing motion."
+      },
+      "start_frame": {
+        "composition": "First-person POV looking down at the painter's own hands holding a fine sable brush, mid-stroke on a large stretched canvas. The brush is loading thick gold oil paint in a single curved gesture. Canvas fills the lower 60% of frame, its warm off-white linen texture visible. The upper 40% is the dim workshop — a brick wall, a single warm tungsten desk lamp casting a soft amber pool, jars of golden paint, a cup of brushes, faint dust haze.",
+        "lighting": {
+          "key": "Single warm 2700K tungsten desk lamp raking from the right, gel'd with unbleached paper for soft amber diffusion.",
+          "fill": "Faint ambient warm bounce off the canvas onto the painter's hands.",
+          "back": "None — the workshop recedes into deep oxblood shadow.",
+          "ratio": "High contrast — 4:1 key-to-fill. Chiaroscuro."
+        },
+        "color_palette": ["warm amber #b8862f", "oxblood shadow #0a0503", "ivory canvas #f3ead3", "metallic gold paint #C5A059", "champagne highlight #D4AF37"],
+        "atmosphere": "Faint dust motes drifting in the lamp's beam. The air feels lived-in, warm, slightly stuffy.",
+        "subject": "Hands (wrist-down only, no face) holding a sable brush loading gold paint onto a stretched canvas.",
+        "negative": ["blue tones", "cold light", "daylight", "white modern interior", "face", "text", "watermark", "fast motion", "handheld camera"]
+      },
+      "end_state": {
+        "composition": "Camera has tilted up ~20deg and pushed in 12%. The brush has lifted off the canvas and rests at the lower-right edge, out of focus. The wet gold brushstroke on the canvas now occupies the lower 30%, slightly tilted away. The upper 70% reveals the workshop in soft focus resolving to sharp: a tall window left letting in faint warm evening amber (NOT daylight), brick wall, shelves with paint jars catching gold light, and — the discovery — a small framed photograph or postcard on the wall showing a distant Paris/London city skyline silhouette, glowing faintly gold. The photograph sits precisely at the upper-left rule-of-thirds intersection.",
+        "lighting": {
+          "key": "Same 2700K desk lamp from the right.",
+          "fill": "Warm evening amber window glow from the left as a secondary fill, ~2200K.",
+          "back": "None.",
+          "ratio": "3:1 — slightly opened up as the workshop reveals itself."
+        },
+        "color_palette": ["deep amber shadow #2a1f0c", "gold brushstroke highlight #D4AF37", "ivory canvas #f3ead3", "faint champagne window glow #b8862f", "framed photograph gold #C5A059"],
+        "atmosphere": "Dust motes still drifting. The air now feels anticipatory — the painter has paused, looking up at the photograph of a distant city.",
+        "subject": "Workshop interior + the small framed city photograph on the wall (the narrative seed).",
+        "negative": ["blue tones", "cold light", "daylight through window", "face", "text on photograph", "watermark", "handheld motion"]
+      },
+      "motion_script": [
+        { "time_sec": 0.0, "beat": "Start frame exactly — brush mid-stroke on canvas, hands in foreground, sharp focus on brush tip." },
+        { "time_sec": 2.5, "beat": "Brush completes its single slow gold arc and lifts off the canvas. Camera begins imperceptible tilt-up." },
+        { "time_sec": 4.5, "beat": "Brush lowers out of frame to the lower-right. Camera tilt-up continues, slow 12% dolly push begins. The wet gold stroke catches light as the camera moves." },
+        { "time_sec": 6.5, "beat": "Workshop environment reveals: brick wall, lamp, jars, warm window glow. The framed Paris photograph drifts toward the upper-left third. Rack focus begins pulling from foreground to the photograph." },
+        { "time_sec": 8.0, "beat": "Camera settles. Photograph is now framed sharp at upper-left third. Gold brushstroke glints lower-right. Hold." }
+      ],
+      "visual_signature": "The gold brushstroke is BORN here — the first mark, the genesis of the journey.",
+      "match_to_next": "The framed city photograph becomes the literal doorway the viewer steps through in Scene 2 — visual rhyme: a small framed rectangle on a wall becomes a large doorway in a wall.",
+      "hard_constraints": [
+        "Single continuous take — no cuts, no dissolves.",
+        "Camera: slow tilt-up + 12% dolly push only. No pan, no zoom, no handheld sway.",
+        "Only hands and forearms visible — no face, no body above the wrists.",
+        "The gold paint stroke is the only fully saturated color in the frame — everything else is muted amber/sepia.",
+        "Lighting stays at 2700K throughout — no flicker, no light changes.",
+        "The framed city photograph must be small and subtle — a seed, not a billboard. No readable text on it.",
+        "No on-screen text, no logos, no captions, no people other than the POV hands."
+      ],
+      "cinematic_references": "The warm amber intimacy of 'Her' (2013) opening interiors crossed with the artisan macro work of 'The Tree of Life' workshop sequences. Slow, reverent, near-sacred attention to the act of making."
+    },
+    {
+      "scene_id": 2,
+      "name": "The First Gallery",
+      "narrative_beat": "The threshold. The work leaves the private studio and enters its first public exhibition. This is what Art Nexus makes happen — the crossing from private practice to public recognition. The five services (branding, photography, biography, exhibition management, representation) are the invisible scaffolding that makes this crossing possible.",
+      "scroll_range": [0.22, 0.48],
+      "card_position": "shifts right (text on left)",
+      "duration_sec": 8,
+      "pov": true,
+      "cinematography": {
+        "lens": "Anamorphic 35mm",
+        "aperture": "T2.8",
+        "focus": "Holds on the distant gold painting at the end of the hall; doorframe in foreground stays soft.",
+        "camera_move": "Slow steady-cam push forward ~30% over 8 seconds + slight tilt-down at the end to reveal the viewer's shoes arriving. No panning. Stabilized.",
+        "framing": "Start: doorway frames the gallery, one-point perspective, viewer's hand on the doorframe lower-left. End: standing inside the hall, gold painting centered at upper-third, viewer's shoes at bottom edge.",
+        "depth_of_field": "Medium — foreground doorframe soft, gallery hall and gold painting sharp.",
+        "stabilization": "Steady-cam on a dolly track. Perfectly smooth forward glide, no footstep bob."
+      },
+      "start_frame": {
+        "composition": "First-person POV at the threshold of a warm dimly-lit gallery, looking forward through an open doorway. The doorway is dark wood, slightly off-center to the right. Beyond: a long gallery hall with polished concrete floor catching warm amber light, white walls lit warm (not cold), and a single large painting hanging at the far end — the same gold brushstroke from Scene 1, now framed and glowing faintly. The viewer's left hand rests on the doorframe at the lower-left edge, about to step through.",
+        "lighting": {
+          "key": "Warm 2700K gallery tungsten light spilling from beyond the threshold, raking across the polished floor.",
+          "fill": "None — the foreground (viewer's side) is in deep shadow.",
+          "back": "The gallery light acts as a soft backlight rimming the doorframe edges.",
+          "ratio": "5:1 — high contrast threshold, the gallery glows like an altar."
+        },
+        "color_palette": ["deep shadow foreground #0a0503", "warm amber gallery #b8862f", "champagne floor reflection #D4AF37", "dark wood doorframe #2a1a0c", "gold painting glow #C5A059"],
+        "atmosphere": "Faint gallery haze — the air is calm, reverent. The viewer is hesitant at the threshold.",
+        "subject": "Doorway + hand on doorframe + distant gold painting glowing at the end of the hall.",
+        "negative": ["blue tones", "cold fluorescent", "daylight", "white modern walls", "face", "text", "watermark", "modern signage", "handheld motion"]
+      },
+      "end_state": {
+        "composition": "The viewer has stepped through the doorway and now stands INSIDE the gallery, halfway down the hall. Camera has pushed forward ~30% and tilted down slightly to show the viewer's own shoes catching warm gallery light at the bottom edge of frame. The large gold painting at the far end is now clearly visible — it is the SAME gold brushstroke from Scene 1, framed, hanging on the dark gallery wall, glowing. The painting sits centered at the upper rule-of-thirds. Two faint gold spotlights illuminate it from above. The hall recedes behind the viewer into warm shadow.",
+        "lighting": {
+          "key": "Two 2700K gallery spotlights on the painting from above.",
+          "fill": "Warm amber gallery fill bouncing off the walls and floor.",
+          "back": "The hall behind the viewer falls into deep oxblood shadow.",
+          "ratio": "3:1 — the painting glows brightest, the hall supports it."
+        },
+        "color_palette": ["gold painting glow #D4AF37", "warm amber walls #b8862f", "polished concrete floor with gold reflection #2a1f0c", "dark shadow periphery #0a0503", "shoe leather warm brown #3a2a18"],
+        "atmosphere": "The air is hushed, almost sacred. The viewer has arrived. They are standing still, looking at their own work on a wall for the first time.",
+        "subject": "The gold painting on the gallery wall + the viewer's shoes grounded on the polished floor.",
+        "negative": ["blue tones", "cold light", "face", "other people", "text on painting", "watermark", "modern gallery furniture"]
+      },
+      "motion_script": [
+        { "time_sec": 0.0, "beat": "Start frame — viewer at threshold, hand on doorframe, gold painting glowing far ahead." },
+        { "time_sec": 1.5, "beat": "Hand lifts off the doorframe and moves out of frame to the left. Camera begins slow steady-cam push forward through the doorway." },
+        { "time_sec": 4.0, "beat": "Camera continues forward down the hall. Polished floor catches the viewer's moving reflection and the warm gallery light stripe. The gold painting grows slowly larger." },
+        { "time_sec": 6.0, "beat": "Camera arrives mid-hall. Gold painting now centered at upper-third. Camera begins slight tilt-down." },
+        { "time_sec": 7.0, "beat": "Viewer's shoes enter frame at the bottom edge. The viewer has stopped walking. They are standing still, looking." },
+        { "time_sec": 8.0, "beat": "Camera settles. Hold on the painting. The gold brushstroke glows. The viewer is grounded." }
+      ],
+      "visual_signature": "The gold brushstroke now HANGS ON A WALL for the first time — it has crossed from private to public. The polished floor catching gold reflection is the scene's signature image.",
+      "match_to_next": "The gold painting remains the anchor. In Scene 3, the SAME painting is now hanging in a Parisian gallery window — the viewer has traveled internationally to find it.",
+      "hard_constraints": [
+        "Single continuous take — no cuts, no dissolves.",
+        "Camera: slow steady-cam push forward + slight tilt-down at the end. No panning, no handheld sway, no zoom.",
+        "Only the viewer's hand (start) and shoes (end) appear — no full body, no face.",
+        "No other people in the gallery — private preview hour.",
+        "The gold painting on the wall must read as the SAME gold brushstroke from Scene 1 — visual continuity of the 'art'.",
+        "No on-screen text, no logos, no modern signage.",
+        "Lighting constant at 2700K warm gallery — no flicker, no light changes.",
+        "The polished floor MUST catch gold reflections — this is the scene's visual signature."
+      ],
+      "cinematic_references": "The reverent gallery pushes of 'Russian Ark' (2002) — one long steady glide through a hall — combined with the warm threshold photography of 'Stalker' (1979). The painting glows like an altarpiece."
+    },
+    {
+      "scene_id": 3,
+      "name": "Paris",
+      "narrative_beat": "International recognition begins. The same painting that hung in the small first gallery now hangs in a Parisian gallery window. The viewer walks the rue at night, sees their work abroad for the first time. The four-phase methodology (Audit, Legal & Branding, Global Execution, Scaling) is what got them here.",
+      "scroll_range": [0.48, 0.72],
+      "card_position": "shifts left (text on right)",
+      "duration_sec": 8,
+      "pov": true,
+      "cinematography": {
+        "lens": "Anamorphic 50mm",
+        "aperture": "T1.8 — very shallow for romantic street isolation.",
+        "focus": "Holds on the gold painting in the gallery window; cobblestones in foreground stay soft, then sharpen as the viewer approaches.",
+        "camera_move": "Slow steady-cam push forward across the street, ~40% push over 8 seconds. No panning. Stabilized — no walking bob.",
+        "framing": "Start: gallery facade across the wet cobblestone street, gold painting visible in the window. End: flush with the gallery glass, gold painting centered 60% of frame, breath fog at the bottom edge.",
+        "depth_of_field": "Starts shallow (cobblestones sharp, gallery soft), gradually deepens as the viewer approaches the window so the painting resolves sharp by the end.",
+        "stabilization": "Steady-cam on rails or stabilized dolly. The motion is a glide, not a walk."
+      },
+      "start_frame": {
+        "composition": "First-person POV on a wet cobblestone Parisian street at night, looking at the warmly-lit storefront window of a small art gallery across the street. The gallery facade is classic Haussmann — cream stone, tall narrow window, faint gold lettering on the glass (OUT OF FOCUS, unreadable — do not render legible text). Through the window, the SAME gold abstract painting from Scene 2 hangs on the gallery's back wall, lit by a warm spotlight. The wet cobblestones in the foreground reflect the gallery's warm amber glow and the faint champagne glow of Parisian streetlamps. A faint mist in the air.",
+        "lighting": {
+          "key": "Warm 2700K gallery window light spilling across the wet street — the dominant light source.",
+          "fill": "Warm 2200K sodium-style Parisian streetlamp glow from the upper-left, soft and romantic.",
+          "back": "None — the scene is lit from the gallery ahead.",
+          "ratio": "3:1 — the gallery glows as a warm beacon on a dark street."
+        },
+        "color_palette": ["champagne streetlamp glow #D4AF37", "warm amber gallery window #b8862f", "wet cobblestone reflections of gold #2a1f0c", "deep night shadow #050505", "gold painting glow #C5A059"],
+        "atmosphere": "Faint mist drifting through warm streetlamp light. The wet cobblestones mirror the gallery glow. Paris reads through atmosphere, not landmarks — no Eiffel Tower, no obvious signage.",
+        "subject": "Parisian gallery facade + window + distant gold painting glowing inside.",
+        "negative": ["daylight", "blue tones", "cold LED streetlights", "Eiffel Tower", "modern storefronts", "legible text", "face", "watermark", "crowds", "cars", "handheld motion"]
+      },
+      "end_state": {
+        "composition": "The viewer has stepped forward across the street and now stands directly in front of the gallery window, looking through the glass. Camera has pushed forward ~40% and is nearly flush with the glass. The gold painting inside is now large and centered, glowing, clearly the SAME brushstroke from Scenes 1 and 2. The viewer's breath fogs the lower edge of the window slightly — a small human detail. The gallery interior is visible in soft focus behind the painting: a deep warm amber room, polished wood floor, a single chair.",
+        "lighting": {
+          "key": "Warm 2700K gallery spot on the painting from inside the window.",
+          "fill": "Faint warm streetlamp glow at the upper corners of the frame only.",
+          "back": "The street is now mostly out of frame behind the viewer.",
+          "ratio": "2:1 — softer and more intimate as the viewer arrives at the glass."
+        },
+        "color_palette": ["gold painting glow #D4AF37", "deep amber gallery interior #2a1f0c", "dark window frame #0a0503", "breath fog soft white #e8d8b8", "faint champagne streetlamp glow at corners #b8862f"],
+        "atmosphere": "The breath fog is the human anchor — the viewer is alive, present, looking at their own work in a foreign city. The moment is quiet and disbelieving.",
+        "subject": "The gold painting through the gallery glass + the viewer's breath fog at the lower edge.",
+        "negative": ["daylight", "blue tones", "cold light", "legible gallery text", "face", "watermark", "modern interior", "handheld motion"]
+      },
+      "motion_script": [
+        { "time_sec": 0.0, "beat": "Start frame — viewer on wet cobblestones, gallery facade glowing across the street, gold painting visible in the window." },
+        { "time_sec": 2.0, "beat": "Camera begins slow steady-cam push forward, crossing the street toward the gallery. Wet cobblestones pass underfoot in the lower frame, their gold reflections shimmering." },
+        { "time_sec": 4.5, "beat": "Camera continues forward. The gallery window grows larger. The gold painting inside becomes clearer. Reflections in the wet street fade as the viewer approaches the glass." },
+        { "time_sec": 6.5, "beat": "Camera arrives at the window. The gold painting now fills the center of frame. A small breath fog appears at the lower edge of the glass." },
+        { "time_sec": 8.0, "beat": "Camera settles. Hold on the painting through the glass. The gold brushstroke glows. The breath fog lingers." }
+      ],
+      "visual_signature": "Wet cobblestones mirroring gold light — the romantic visual signature of Paris at night. The gold brushstroke is now INTERNATIONAL.",
+      "match_to_next": "The gold painting remains the anchor. In Scene 4, the SAME painting hangs in a London art fair booth — among many other booths, but theirs is the one glowing.",
+      "hard_constraints": [
+        "Single continuous take — no cuts, no dissolves.",
+        "Camera: slow steady-cam push forward only. No panning, no handheld sway, no zoom.",
+        "The gold painting in the window must read as the SAME gold brushstroke from Scenes 1 and 2.",
+        "Paris must read through ATMOSPHERE only — cobblestones, Haussmann facade, warm streetlamps, mist. NO Eiffel Tower. NO 'Paris' sign. NO recognizable landmarks. NO legible text.",
+        "No people in frame. No face. No readable text anywhere (gallery name must be out of focus or abstracted).",
+        "No on-screen logos.",
+        "Lighting: 2700K warm gallery + 2200K warm streetlamp. NO cold LED, NO daylight. No flicker.",
+        "The wet cobblestones MUST reflect gold — this is the scene's visual signature.",
+        "The breath fog at the end is a non-negotiable human detail — it is what makes the POV feel lived-in."
+      ],
+      "cinematic_references": "The rainy Paris-at-night romanticism of 'Midnight in Paris' (2011) opening, crossed with the POV intimacy of 'Russian Ark' gallery sequences. Wet cobblestones, warm streetlamps, a glowing window — the viewer is a stranger in a beautiful city finding their own work."
+    },
+    {
+      "scene_id": 4,
+      "name": "London Art Fair",
+      "narrative_beat": "The zenith. The painter is now at a major international art fair — Frieze-scale. The same painting hangs among dozens of others, but theirs is the one glowing. The comparison scene lives here: 'Traditional galleries keep you in one local room. Art Nexus puts you in the international room.'",
+      "scroll_range": [0.72, 0.88],
+      "card_position": "centered",
+      "duration_sec": 6,
+      "pov": true,
+      "cinematography": {
+        "lens": "Anamorphic 24mm wide",
+        "aperture": "T4.0 — deeper depth of field to capture the cavernous hall.",
+        "focus": "Holds on the distant gold booth at the start; the painting resolves sharp as the viewer arrives.",
+        "camera_move": "Slow steady-cam push forward down the central aisle, ~50% push over 6 seconds + slight tilt-up at the end to meet the painting at eye level. No panning.",
+        "framing": "Start: vast fair hall in one-point perspective, gold booth glowing 30m ahead. End: flush with the gold booth, painting centered 65% at eye level.",
+        "depth_of_field": "Deeper — the hall is cavernous and the perspective is the point. Foreground and background both legible.",
+        "stabilization": "Steady-cam dolly. Perfect forward glide."
+      },
+      "start_frame": {
+        "composition": "First-person POV at the entrance of a vast high-ceilinged international art fair hall at evening. The hall is cavernous — exposed black industrial ceiling, polished concrete floor, rows of white gallery booths receding in one-point perspective to a dark back wall. Most booths are dim, but ONE booth — centered, roughly 30 meters away — is warmly lit with a gold spotlight. In that booth, the SAME gold abstract painting from previous scenes hangs, glowing. The viewer's hands are at their sides, slightly visible at the lower edge of frame (no face). The hall is empty of other people — private preview hour.",
+        "lighting": {
+          "key": "Warm 2700K gold spotlight ONLY on the gold-painting booth — everything else is in deep shadow.",
+          "fill": "Faint amber fill bouncing off the polished floor — barely enough to read the other booths as silhouettes.",
+          "back": "None — the hall is a black void with one lit booth.",
+          "ratio": "6:1 — extreme chiaroscuro. The gold booth is a warm altar in a dark cathedral."
+        },
+        "color_palette": ["gold booth glow #D4AF37", "polished concrete floor with gold reflection #2a1f0c", "black industrial ceiling #050505", "dim white booth silhouettes #1a1a1a", "gold painting glow #C5A059"],
+        "atmosphere": "Cavernous, hushed, cathedral-like. Faint atmosphere haze. The fair is empty — it is the private preview hour before the vernissage. The viewer is alone with their destiny.",
+        "subject": "Art fair hall in one-point perspective + the distant gold-painting booth glowing at the vanishing point.",
+        "negative": ["daylight", "blue tones", "cold fluorescent", "crowded hall", "legible booth signage", "modern LED light", "face", "watermark", "handheld motion", "recognizable fair branding", "Frieze logo"]
+      },
+      "end_state": {
+        "composition": "The viewer has walked slowly forward through the hall and now stands directly in front of the gold-painting booth. Camera has pushed forward ~50% and tilted up slightly. The gold painting now hangs centered at eye level, large, glowing — clearly the same brushstroke as all previous scenes. The booth's white walls catch warm gold light. Behind the painting, the booth recedes into shadow. The viewer's perspective is intimate — close enough to see the canvas texture. The rest of the fair hall is out of frame behind the viewer.",
+        "lighting": {
+          "key": "2700K gold spot on the painting from above.",
+          "fill": "Warm amber fill on the booth walls.",
+          "back": "Deep shadow beyond the booth.",
+          "ratio": "3:1 — the painting glows, the booth supports it."
+        },
+        "color_palette": ["gold painting #D4AF37", "warm white booth walls #e8d8b8", "deep shadow periphery #0a0503", "canvas texture ivory #f3ead3", "gold spot beam #C5A059"],
+        "atmosphere": "The cavernous hall has fallen away. The viewer is now intimate with the work — close enough to touch it. The fair does not exist anymore. Only the painting.",
+        "subject": "The gold painting up close, canvas texture visible, glowing at eye level.",
+        "negative": ["daylight", "blue tones", "cold light", "crowds", "legible text", "booth signage", "face", "watermark", "modern LED", "handheld motion"]
+      },
+      "motion_script": [
+        { "time_sec": 0.0, "beat": "Start frame — viewer at hall entrance, gold booth glowing 30m ahead in one-point perspective." },
+        { "time_sec": 1.5, "beat": "Camera begins slow steady-cam push forward down the central aisle. The polished floor reflects the distant gold glow. Other booths pass peripherally in shadow." },
+        { "time_sec": 3.5, "beat": "Camera continues forward. The gold booth grows larger. The viewer's hands at the lower edge move slightly with the walk." },
+        { "time_sec": 4.5, "beat": "Camera arrives at the booth. The gold painting now fills the center of frame. Camera begins slight tilt-up to meet the painting at eye level." },
+        { "time_sec": 6.0, "beat": "Camera settles. Hold on the painting. The gold brushstroke glows. The viewer is still." }
+      ],
+      "visual_signature": "Cathedral chiaroscuro — one warm gold booth glowing in a vast dark hall. The polished floor mirroring gold. The gold brushstroke is now ARRIVED at the international zenith.",
+      "match_to_next": "The gold painting closes the journey. In Scene 5, the brushstroke returns to its essential form — the Enso — and becomes the brand seal.",
+      "hard_constraints": [
+        "Single continuous take — no cuts, no dissolves.",
+        "Camera: slow steady-cam push forward + slight tilt-up at the end. No panning, no handheld sway, no zoom.",
+        "The gold painting in the booth must read as the SAME gold brushstroke from all previous scenes — this is the visual anchor of the entire sequence.",
+        "The art fair must read through ARCHITECTURE only — cavernous hall, booths, polished floor. NOT through text, signage, crowds, or branding. No 'Frieze' sign. No booth names. No legible text.",
+        "The hall must be EMPTY of other people. Private preview hour. No face, no body.",
+        "No on-screen logos.",
+        "Lighting: 2700K warm gold on the painting booth ONLY; everything else deep shadow + faint amber. No flicker, no light changes.",
+        "The polished floor MUST catch the distant gold glow — signature visual."
+      ],
+      "cinematic_references": "The cathedral chiaroscuro of 'Stalker' (1979) — one warm point of focus in a vast dark space — crossed with the one-point perspective of 'The Shining' (1980) hotel corridors, but warmer, more reverent. The fair hall is a cathedral of art."
+    },
+    {
+      "scene_id": 5,
+      "name": "The Closing Seal",
+      "narrative_beat": "The journey completes. The gold brushstroke that began in the workshop — that single private act of making — has traveled through galleries, across Paris, to a London art fair. Now it returns to its essential form: the Enso circle, the brand seal. The viewer fades to black and the application form fades in. The journey is theirs to begin.",
+      "scroll_range": [0.88, 1.00],
+      "card_position": "centered, fades to black as the glassmorphism form reveals",
+      "duration_sec": 6,
+      "pov": false,
+      "cinematography": {
+        "lens": "Macro 100mm",
+        "aperture": "T2.8 — shallow but enough to hold the disc sharp at the end.",
+        "focus": "Locked on the Enso circle / disc throughout. No focus pull.",
+        "camera_move": "STATIC — no motion, no pan, no zoom, no push. This is a contemplative overhead macro hold. The only scene in the sequence that is NOT POV.",
+        "framing": "Centered composition throughout. The Enso/disc fills the middle 40% of the frame at the end.",
+        "depth_of_field": "Shallow at the start (brushstroke texture sharp, marble periphery soft), smooths as the disc fills solid.",
+        "stabilization": "Locked-off tripod. No motion."
+      },
+      "start_frame": {
+        "composition": "Overhead macro of the completed gold Enso brushstroke circle from earlier scenes, resting on an infinite polished black marble surface, centered. The 15deg gap at top-right is still open. The brushstroke is raised and catching warm light. Faint gold particle mist drifts above the circle.",
+        "lighting": {
+          "key": "Single overhead 2700K tungsten gallery spot, raking slightly to catch the raised brushstroke ridges.",
+          "fill": "None.",
+          "back": "None — pure black marble void.",
+          "ratio": "4:1 — the brushstroke glows against black."
+        },
+        "color_palette": ["metallic gold brushstroke #C5A059", "champagne highlight on ridges #D4AF37", "polished black marble #050505", "oxblood marble shadow #0a0503", "gold particle mist #b8862f"],
+        "atmosphere": "Faint gold particles drifting. The air is still, reverent, near-sacred. The Enso is the brand mark in its purest form.",
+        "subject": "The completed Enso circle on black marble, gap open at top-right.",
+        "negative": ["blue tones", "cold light", "white walls", "text", "watermark", "face", "hand", "brushstroke texture after seal closes", "fast motion", "handheld motion"]
+      },
+      "end_state": {
+        "composition": "The Enso's 15deg gap has slowly closed and the circle has filled in to become a SOLID gold disc (#C5A059), perfectly centered. The disc is dimming — about 70% of it remains lit, the remaining 30% falling into pure black (#050505). A soft warm gold halo lingers around the disc. The marble surface has dissolved — there is no floor, no horizon, no frame edge visible. Just the solid gold disc floating in pure black void, dimming toward black.",
+        "lighting": {
+          "key": "The disc is SELF-LUMINOUS — no external light source. A soft warm gold halo radiates from it.",
+          "fill": "None.",
+          "back": "Pure black void.",
+          "ratio": "The disc is the only light source — it illuminates itself."
+        },
+        "color_palette": ["metallic gold disc #C5A059", "champagne halo #D4AF37", "dimming edge transitioning through deep amber to black #2a1f0c → #0a0503", "pure black void #050505"],
+        "atmosphere": "The marble has dissolved. There is no environment — only the disc, dimming, in the void. The journey has returned to its essential mark.",
+        "subject": "The solid gold disc dimming to 70% in pure black void, soft warm halo.",
+        "negative": ["blue tones", "cold light", "white walls", "text", "watermark", "face", "brushstroke texture after seal closes", "marble surface at end", "frame edges visible at end", "handheld motion"]
+      },
+      "motion_script": [
+        { "time_sec": 0.0, "beat": "Start frame — Enso circle on black marble, gap open, gold particle mist." },
+        { "time_sec": 2.0, "beat": "The 15deg gap slowly closes — the brushstroke completes the circle. Particle mist dissipates. Camera holds perfectly static." },
+        { "time_sec": 3.5, "beat": "The brushstroke texture smooths out — the circle fills in to become a solid gold disc. The marble surface slowly dissolves into pure black void." },
+        { "time_sec": 5.0, "beat": "The disc begins to dim from full bright gold. About 30% of the disc's edge fades toward black. A soft warm halo forms around the disc." },
+        { "time_sec": 6.0, "beat": "Camera holds. The disc settles at ~70% lit. The halo lingers. The frame is now nearly pure black with a dimming gold disc." }
+      ],
+      "visual_signature": "The gold brushstroke returns to its essential form — the Enso — and closes into the brand seal. The journey is complete. The disc dimming to 70% in pure black void is the final image of the sequence.",
+      "match_to_next": "Ends near pure black. The HTML fades in the glassmorphism application form over the static dark frame — the disc's halo becomes the form's gold border, visually rhyming the brand seal with the form's container.",
+      "hard_constraints": [
+        "Single continuous take — no cuts, no dissolves.",
+        "Camera is STATIC — no motion, no pan, no zoom, no push. This is a contemplative overhead macro hold.",
+        "This scene is NOT POV — it shifts to an overhead macro perspective (the only non-POV scene).",
+        "The transition from Enso (brushstroke texture) to solid disc (smooth) must be slow and continuous — no sudden change.",
+        "The dimming must be continuous and even — no flicker, no strobe.",
+        "The final frame must be close to pure black so the HTML can fade in the glassmorphism form seamlessly.",
+        "No on-screen text, no logos, no people, no hands.",
+        "No brushstroke texture should remain once the disc is solid — the disc is smooth and metallic.",
+        "The marble surface must dissolve completely by the end — no floor, no horizon, no frame edges visible in the final frame."
+      ],
+      "cinematic_references": "The contemplative macro photography of 'Baraka' (1992) — a single held shot of a sacred mark — crossed with the slow fade-to-symbol language of 'The Tree of Life' (2011) closing. The Enso is the Zen Buddhist symbol of enlightenment; this scene treats it with that reverence."
+    }
+  ],
+  "stitching_recipe": {
+    "file_naming_convention": "scene<N>-<name>.mp4 (e.g. scene1-workshop.mp4, scene2-gallery.mp4, scene3-paris.mp4, scene4-london.mp4, scene5-seal.mp4)",
+    "ffmpeg_concat_and_resample": "printf \"file 'scene1-workshop.mp4'\\nfile 'scene2-gallery.mp4'\\nfile 'scene3-paris.mp4'\\nfile 'scene4-london.mp4'\\nfile 'scene5-seal.mp4'\\n\" > list.txt\nffmpeg -y -f concat -safe 0 -i list.txt -vf \"fps=6,scale=1280:720\" -c:v libwebp -q:v 80 assets/frames/hero/%04d.webp\nls assets/frames/hero/ | wc -l\n# Expected: 216 frames (36s x 6fps)",
+    "app_en_js_wiring": {
+      "FRAMES_BASE_URL": "./assets/frames/hero/",
+      "FRAME_COUNT": 216,
+      "FRAME_PAD": 4,
+      "FRAME_EXT": ".webp"
+    },
+    "deliverable_checklist": [
+      "5 stills generated via Nano Banana Pro (one START_FRAME per scene)",
+      "5 video clips generated via Omni (using each still as the start-frame reference + the matching END_STATE / MOTION_SCRIPT / HARD_CONSTRAINTS as the prompt)",
+      "Each clip's start frame visibly matches its Nano Banana Pro still",
+      "Each clip's end state visibly sets up the next clip's start (matched lighting, matched gold grade, matched composition weight)",
+      "The gold brushstroke appears in every scene (visual continuity thread)",
+      "Stitch with the ffmpeg recipe",
+      "Update app-en.js: FRAMES_BASE_URL, FRAME_COUNT",
+      "Reload index-en.html"
+    ]
+  },
+  "scene_continuity_map": {
+    "table_headers": ["Scene", "Where the gold brushstroke lives", "What happens to it"],
+    "rows": [
+      { "scene": "1 - Workshop", "location": "On the canvas, being painted", "action": "Created — first stroke" },
+      { "scene": "2 - First Gallery", "location": "Hanging on the far wall", "action": "Hung — first exhibition" },
+      { "scene": "3 - Paris", "location": "In the gallery window", "action": "Travels internationally" },
+      { "scene": "4 - London Art Fair", "location": "In the gold-lit booth", "action": "Arrives at the zenith" },
+      { "scene": "5 - Closing Seal", "location": "Returns to the Enso form", "action": "Becomes the brand seal" }
+    ],
+    "narrative_spine": "The gold brushstroke is the through-line. It appears in every scene. By Scene 5 it returns to its essential form — the Enso — and closes into the brand mark. This is the narrative spine of the entire sequence."
+  }
+}

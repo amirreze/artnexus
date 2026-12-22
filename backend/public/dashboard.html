@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Nexus — Director Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --panel-bg: #111111;
+            --gold: #d4af37;
+            --text-light: #e0e0e0;
+            --text-muted: #888888;
+            --border-color: #333333;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 0;
+        }
+
+        .brand {
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle {
+            text-align: center;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(212, 175, 55, 0.05);
+            color: var(--gold);
+            border-left-color: var(--gold);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: #ff4444;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: opacity 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 3rem;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-family: 'Times New Roman', serif;
+            font-weight: normal;
+            color: var(--gold);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            color: var(--gold);
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        th {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #222;
+            color: var(--text-light);
+        }
+
+        .btn-action {
+            background: var(--bg-color);
+            color: var(--gold);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-action:hover {
+            border-color: var(--gold);
+        }
+
+        #loading {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            z-index: 1000;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading">AUTHENTICATING...</div>
+
+    <aside class="sidebar">
+        <div class="brand">ART NEXUS</div>
+        <div class="brand-subtitle">Private Director Access</div>
+        
+        <ul class="nav-links">
+            <li><a class="nav-item active" onclick="switchView('overview', this)">Dashboard Overview</a></li>
+            <li><a class="nav-item" onclick="switchView('applications', this)">Inbound Applications</a></li>
+            <li><a class="nav-item" onclick="switchView('artists', this)">Active Roster</a></li>
+            <li><a class="nav-item" onclick="switchView('outreach', this)">Outreach & Negotiations</a></li>
+            <li><a class="nav-item" onclick="switchView('logs', this)">System Logs</a></li>
+        </ul>
+
+        <button class="logout-btn" onclick="logout()">LOGOUT</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1 id="page-title">Director Overview</h1>
+            <span style="color: var(--text-muted); font-size: 0.85rem;" id="admin-email">Loading...</span>
+        </header>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <div id="view-overview" class="view-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Applications</h3>
+                    <div class="value" id="total-apps">--</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Applications</h3>
+                    <div class="value" id="pending-apps">--</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Artists</h3>
+                    <div class="value" id="active-artists">--</div>
+                </div>
+                <div class="stat-card">
+                    <h3>System Status</h3>
+                    <div class="value" style="color: #4CAF50; font-size: 1.2rem; margin-top: 0.5rem;">SECURE & ONLINE</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3 style="color: var(--gold); font-size: 1.1rem; margin-bottom: 1rem;">System Ready</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">
+                    The administrative portal is fully active. Use the sidebar to navigate between inbound artist requests, manage your active roster, track cross-border gallery negotiations, and monitor system security logs.
+                </p>
+            </div>
+        </div>
+
+        <!-- VIEW 2: APPLICATIONS -->
+        <div id="view-applications" class="view-section">
+            <div class="stat-card" style="overflow-x: auto;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--gold);">Pending & Reviewed Applications</h3>
+                <div id="applications-container">
+                    <!-- Table injects here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: ACTIVE ROSTER (ARTISTS) -->
+        <div id="view-artists" class="view-section">
+            <div class="stat-card" style="overflow-x: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--gold); margin: 0;">Managed Artists Portfolio</h3>
+                    <button class="btn-action">+ Add Artist Manually</button>
+                </div>
+                <div id="artists-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Artist Name</th>
+                                <th>Discipline</th>
+                                <th>Current Placement</th>
+                                <th>Profile Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="artists-table-body">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Fetching active roster...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: OUTREACH & NEGOTIATIONS -->
+        <div id="view-outreach" class="view-section">
+            <div class="stat-card" style="overflow-x: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--gold); margin: 0;">International Communications Log</h3>
+                    <button class="btn-action">+ New Protocol</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Target Entity</th>
+                            <th>Type</th>
+                            <th>Region</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody id="outreach-table-body">
+                        <!-- Placeholder data for UI demonstration -->
+                        <tr>
+                            <td>State Hermitage Museum</td>
+                            <td>Gallery Placement</td>
+                            <td>EU/Global</td>
+                            <td style="color: #ff9800;">Awaiting Response</td>
+                            <td>Just now</td>
+                        </tr>
+                        <tr>
+                            <td>US Art Negotiator</td>
+                            <td>Talent Contract</td>
+                            <td>United States</td>
+                            <td style="color: #4CAF50;">Active</td>
+                            <td>Yesterday</td>
+                        </tr>
+                        <tr>
+                            <td>Turkey Regional Rep</td>
+                            <td>Event Coordination</td>
+                            <td>Turkey</td>
+                            <td style="color: #4CAF50;">Active</td>
+                            <td>2 Days Ago</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VIEW 5: SYSTEM LOGS -->
+        <div id="view-logs" class="view-section">
+            <div class="stat-card" style="overflow-x: auto;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--gold);">Security & Activity Logs</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Event</th>
+                            <th>User/IP</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-table-body">
+                        <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Fetching system logs...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const authResponse = await fetch('/api/v1/health'); 
+                if (authResponse.ok) {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('admin-email').innerText = "Director / Operations";
+                    
+                    // Initial Data Load
+                    await loadApplications();
+                    await loadMockArtists(); // Will connect to real API later
+                    await loadMockLogs();    // Will connect to real API later
+                } else {
+                    window.location.href = '/admin.html';
+                }
+            } catch (error) {
+                console.error("Auth check failed", error);
+                window.location.href = '/admin.html';
+            }
+        });
+
+        // --- ROUTING LOGIC ---
+        function switchView(viewId, element) {
+            // Update Active Class on Sidebar
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            // Update Page Title
+            document.getElementById('page-title').innerText = element.innerText;
+
+            // Hide all views, show targeted view
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewId}`).classList.add('active');
+        }
+
+        // --- APPLICATIONS LOGIC ---
+        async function loadApplications() {
+            try {
+                const response = await fetch('/api/v1/applications');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    const pendingCount = result.data.filter(app => app.status === 'Pending').length;
+                    document.getElementById('total-apps').innerText = result.count;
+                    document.getElementById('pending-apps').innerText = pendingCount;
+                    renderApplicationsTable(result.data);
+                }
+            } catch (error) {
+                document.getElementById('applications-container').innerHTML = `<p style="color:red;">Error connecting to API. Retrying...</p>`;
+            }
+        }
+
+        function renderApplicationsTable(applications) {
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Artist Name</th>
+                            <th>Specialty</th>
+                            <th>Portfolio</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            if (applications.length === 0) {
+                tableHTML += `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No applications found yet.</td></tr>`;
+            } else {
+                applications.forEach(app => {
+                    const statusColor = app.status === 'Pending' ? '#ff9800' : (app.status === 'Accepted' ? '#4CAF50' : (app.status === 'Rejected' ? '#f44336' : '#2196F3'));
+                    tableHTML += `
+                        <tr>
+                            <td>${app.artistName}</td>
+                            <td style="color: #aaa;">${app.specialty}</td>
+                            <td><a href="${app.portfolioUrl}" target="_blank" style="color: var(--gold); text-decoration: none;">View Work ↗</a></td>
+                            <td style="font-weight: bold; color: ${statusColor};">${app.status}</td>
+                            <td>
+                                <select onchange="updateStatus('${app._id}', this.value)" style="background: var(--bg-color); color: var(--text-light); border: 1px solid var(--border-color); padding: 0.4rem; border-radius: 4px;">
+                                    <option value="Pending" ${app.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Reviewed" ${app.status === 'Reviewed' ? 'selected' : ''}>Reviewed</option>
+                                    <option value="Accepted" ${app.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                                    <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            tableHTML += `</tbody></table>`;
+            document.getElementById('applications-container').innerHTML = tableHTML;
+        }
+
+        async function updateStatus(id, newStatus) {
+            try {
+                const response = await fetch(`/api/v1/applications/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                
+                if (response.ok) {
+                    loadApplications(); // Refresh table without reloading page
+                } else {
+                    alert('Failed to update status.');
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // --- PLACEHOLDER API FETCHES (To be replaced with real backend routes later) ---
+        async function loadMockArtists() {
+            // Simulated fetch for Active Artists roster
+            document.getElementById('active-artists').innerText = "0"; // Update when API is ready
+            document.getElementById('artists-table-body').innerHTML = `
+                <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No active artists in database. Awaiting API connection.</td></tr>
+            `;
+        }
+
+        async function loadMockLogs() {
+            // Simulated fetch for System Logs
+            document.getElementById('logs-table-body').innerHTML = `
+                <tr>
+                    <td>Just now</td>
+                    <td>Director Logged In</td>
+                    <td>Admin Token</td>
+                    <td style="color: #4CAF50;">Success</td>
+                </tr>
+                <tr>
+                    <td>10 mins ago</td>
+                    <td>Database Sync</td>
+                    <td>System</td>
+                    <td style="color: #4CAF50;">OK</td>
+                </tr>
+            `;
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/v1/auth/logout', { method: 'POST' });
+                window.location.href = '/admin.html';
+            } catch (error) {
+                window.location.href = '/admin.html';
+            }
+        }
+    </script>
+</body>
+</html>
